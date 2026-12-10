@@ -34,6 +34,7 @@ public class AplikasiCoffeShop {
                 "Nasi Goreng Spesial", 28000, "Gurih", "Sedang", "sedang", "Telur dan ayam"));
         katalog.tambahMakanan(new MakananRingan(
                 "Roti Bakar", 18000, "Manis", "Kecil", "Cokelat keju"));
+        katalog.tambahMakanan(new MakananBerat("Mie Nyemek", 20000, "Pedas", "Sedang", "Sedang", "Bakso & sosis"));
 
         // Minuman
         katalog.tambahMinuman(new MinumanCoffee(
