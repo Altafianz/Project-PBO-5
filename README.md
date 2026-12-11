@@ -58,7 +58,7 @@ classDiagram
     Cafe "1" o-- "*" Pesanan : aggregation
 ```
 
-## Pemetaan ke ketentuan UAS (GUI belum dikerjakan)
+## Pemetaan ke ketentuan UAS
 | UAS | Wujud di kode |
 |---|---|
 | 1a. ≥ 6 class domain + relasi | 7 class menu + `Pesanan`, `ItemPesanan`, `Cafe`, 3 `Diskon`; composition, association, aggregation (diagram di atas) |
@@ -74,7 +74,7 @@ classDiagram
 - **L – Liskov Substitution:** `ItemPesanan` memegang `Menu` dan memanggil `hitungHarga()`; semua subclass bisa menggantikannya tanpa mengubah perilaku yang diharapkan.
 - **D – Dependency Inversion:** `Pesanan` bergantung pada interface `Diskon`, bukan `DiskonPersen`/`DiskonNominal`.
 
-Catatan jujur: `pilihAtribut()` di `AplikasiConsole` memakai `instanceof`, jadi menambah subclass menu baru berarti menambah satu blok di sana (tidak sepenuhnya Open/Closed).
+`pilihAtribut()` di `AplikasiConsole` memakai `instanceof`, jadi menambah subclass menu baru berarti menambah satu blok di sana (tidak sepenuhnya Open/Closed).
 
 ## Pemetaan ke modul praktikum
 | Fitur | Pertemuan |
@@ -90,12 +90,6 @@ Catatan jujur: `pilihAtribut()` di `AplikasiConsole` memakai `instanceof`, jadi 
 | try-catch-finally, custom exception | 11 |
 | `ArrayList`, generics | 12 |
 | composition / aggregation / association | 13 |
-
-## Yang disederhanakan dari versi sebelumnya (36 → 18 file)
-- Enum (7 file) → `String` + array pilihan/biaya di class terkait, divalidasi di setter.
-- Repository, service, `KodePesananGenerator` (8 file) → satu class `Cafe`.
-- 5 exception → 2 exception.
-- Tanpa package, `switch`, `String.format`, `NumberFormat`, `Collections.unmodifiableList`, `LinkedHashMap`, method generik, `AtomicInteger`.
 
 ## Menjalankan
 ```bash
