@@ -7,6 +7,7 @@ public class Pesanan {
     private final String kodePesanan;
     private final String namaPemesan;
     private final List<ItemPesanan> daftarItem;
+    private Diskon diskon = new TanpaDiskon();
 
     private static int jumlahPesanan = 0;
     public static final double PAJAK = 0.2;
@@ -79,12 +80,24 @@ public class Pesanan {
         return subtotal;
     }
 
+    public void setDiskon(Diskon diskon) {
+        this.diskon = diskon;
+    }
+
+    public Diskon getDiskon() {
+        return diskon;
+    }
+
+    public double getNilaiDiskon() {
+        return diskon.hitungDiskon(getSubtotal());
+    }
+
     public double getPajak() {
-        return getSubtotal() * PAJAK;
+        return (getSubtotal() - getNilaiDiskon()) * PAJAK;
     }
 
     public double getTotal() {
-        return getSubtotal() + getPajak();
+        return getSubtotal() - getNilaiDiskon() + getPajak();
     }
 
     public void tampilkanInfo() {
@@ -98,6 +111,7 @@ public class Pesanan {
                     + " x" + item.getJumlah() + " = " + item.getSubtotal());
         }
         System.out.println("Subtotal: " + getSubtotal());
+        System.out.println("Diskon  : " + getNilaiDiskon() + " (" + diskon.getNama() + ")");
         System.out.println("Pajak   : " + getPajak());
         System.out.println("Total   : " + getTotal());
     }

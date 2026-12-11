@@ -31,16 +31,16 @@ public class AplikasiCoffeShop {
     private void DataAwal() {
         // Makanan
         katalog.tambahMakanan(new MakananBerat(
-                "Nasi Goreng Spesial", 28000, "Gurih", "Sedang", "sedang", "Telur dan ayam"));
+                "Nasi Goreng Spesial", 28000, "Gurih", "Sedang", TingkatPedas.SEDANG, "Telur dan ayam"));
         katalog.tambahMakanan(new MakananRingan(
                 "Roti Bakar", 18000, "Manis", "Kecil", "Cokelat keju"));
-        katalog.tambahMakanan(new MakananBerat("Mie Nyemek", 20000, "Pedas", "Sedang", "Sedang", "Bakso & sosis"));
+        katalog.tambahMakanan(new MakananBerat("Mie Nyemek", 20000, "Pedas", "Sedang", TingkatPedas.PEDAS, "Bakso & sosis"));
 
         // Minuman
         katalog.tambahMinuman(new MinumanCoffee(
-                "Caffe Latte", 25000, 'M', "panas", "normal"));
+                "Caffe Latte", 25000, Ukuran.S, Penyajian.PANAS, TingkatGula.NORMAL));
         katalog.tambahMinuman(new MinumanNonCoffee(
-                "Lemon Soda", 20000, 'L', "dingin", true));
+                "Lemon Soda", 20000, Ukuran.L, Penyajian.DINGIN, true));
 }
 
     /**
@@ -342,9 +342,30 @@ public class AplikasiCoffeShop {
             return;
         }
 
+        pilihDiskon(pesanan);
         daftarPesanan.add(pesanan);
         System.out.println("\nPesanan berhasil dibuat!");
         pesanan.tampilkanInfo();
+    }
+
+    private void pilihDiskon(Pesanan pesanan) {
+        System.out.println("\n--- Pilih Diskon ---");
+        System.out.println("1. Tanpa diskon");
+        System.out.println("2. Diskon 10%");
+        System.out.println("3. Potongan Rp5000");
+        int pilihan = InputHelper.bacaInt(scanner, "Pilih: ", 1, 3);
+
+        switch (pilihan) {
+            case 2:
+                pesanan.setDiskon(new DiskonPersen(10));
+                break;
+            case 3:
+                pesanan.setDiskon(new DiskonNominal(5000));
+                break;
+            default:
+                pesanan.setDiskon(new TanpaDiskon());
+                break;
+        }
     }
 
     private void lihatPesananSaya(String nama) {
@@ -381,7 +402,7 @@ public class AplikasiCoffeShop {
         int jenis = InputHelper.bacaInt(scanner, "Pilih: ", 1, 2);
     
         if (jenis == 1) {
-            String pedas = InputHelper.bacaTeks(scanner, "Tingkat pedas (tidak/sedang/pedas): ");
+            TingkatPedas pedas = InputHelper.bacaEnum(scanner, "Tingkat pedas:", TingkatPedas.values());
             String lauk = InputHelper.bacaTeks(scanner, "Jenis lauk: ");
             return new MakananBerat(nama, harga, rasa, porsi, pedas, lauk);
         }
@@ -393,8 +414,8 @@ public class AplikasiCoffeShop {
     private Minuman buatMinumanDariInput() {
         String nama = InputHelper.bacaTeks(scanner, "Nama minuman: ");
         double harga = InputHelper.bacaHarga(scanner, "Harga: ");
-        char ukuran = InputHelper.bacaKarakter(scanner, "Ukuran (S/M/L): ", 'S', 'M', 'L');
-        String penyajian = InputHelper.bacaTeks(scanner, "Jenis penyajian (dingin/panas): ");
+        Ukuran ukuran = InputHelper.bacaEnum(scanner, "Ukuran:", Ukuran.values());
+        Penyajian penyajian = InputHelper.bacaEnum(scanner, "Jenis penyajian:", Penyajian.values());
 
         System.out.println("Jenis minuman:");
         System.out.println("1. Coffee");
@@ -402,7 +423,7 @@ public class AplikasiCoffeShop {
         int jenis = InputHelper.bacaInt(scanner, "Pilih: ", 1, 2);
 
         if (jenis == 1) {
-            String gula = InputHelper.bacaTeks(scanner, "Tingkat gula (non/less/normal): ");
+            TingkatGula gula = InputHelper.bacaEnum(scanner, "Tingkat gula:", TingkatGula.values());
             return new MinumanCoffee(nama, harga, ukuran, penyajian, gula);
         }
 

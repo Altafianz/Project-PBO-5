@@ -126,6 +126,18 @@ public final class InputHelper {
     }
 
     /**
+     * Menampilkan pilihan enum bernomor lalu mengembalikan pilihan pengguna.
+     */
+    public static <T extends Enum<T>> T bacaEnum(Scanner scanner, String label, T[] nilai) {
+        System.out.println(label);
+        for (int i = 0; i < nilai.length; i++) {
+            System.out.println((i + 1) + ". " + nilai[i]);
+        }
+        int pilihan = bacaInt(scanner, "Pilih: ", 1, nilai.length);
+        return nilai[pilihan - 1];
+    }
+
+    /**
      * Membaca jawaban ya/tidak.
      */
     public static boolean bacaYaTidak(Scanner scanner, String label) {

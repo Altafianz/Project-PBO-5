@@ -3,7 +3,7 @@ package CoffeShopMenu;
 public class MinumanNonCoffee extends Minuman {
     private boolean isSoda; // true = iya, false = tidak
 
-    public MinumanNonCoffee(String nama, double harga, char ukuran, String jenisPenyajian, boolean isSoda) {
+    public MinumanNonCoffee(String nama, double harga, Ukuran ukuran, Penyajian jenisPenyajian, boolean isSoda) {
         super(nama, harga, ukuran, jenisPenyajian);
         this.isSoda = isSoda;
     }

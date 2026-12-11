@@ -1,18 +1,18 @@
 package CoffeShopMenu;
 
 public class MinumanCoffee extends Minuman {
-    private String gula; // non / less / normal
+    private TingkatGula gula;
 
-    public MinumanCoffee(String nama, double harga, char ukuran, String jenisPenyajian, String gula) {
+    public MinumanCoffee(String nama, double harga, Ukuran ukuran, Penyajian jenisPenyajian, TingkatGula gula) {
         super(nama, harga, ukuran, jenisPenyajian);
         this.gula = gula;
     }
 
-    public String getGula() {
+    public TingkatGula getGula() {
         return gula;
     }
 
-    public void setGula(String gula) {
+    public void setGula(TingkatGula gula) {
         this.gula = gula;
     }
 

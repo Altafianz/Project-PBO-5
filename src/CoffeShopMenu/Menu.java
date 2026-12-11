@@ -1,6 +1,6 @@
 package CoffeShopMenu;
 
-public class Menu {
+public abstract class Menu {
     private String namaMenu;
     private double harga;
 
@@ -29,7 +29,5 @@ public class Menu {
         }
     }
 
-    public String getKeterangan() {
-        return namaMenu + " | Harga: " + harga;
-    }
+    public abstract String getKeterangan();
 }

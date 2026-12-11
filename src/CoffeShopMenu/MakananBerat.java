@@ -1,17 +1,17 @@
 package CoffeShopMenu;
 
 public class MakananBerat extends Makanan {
-    private String tingkatPedas; 
+    private TingkatPedas tingkatPedas;
     private String jenisLauk;
  
     public MakananBerat(String namaMenu, double harga, String kategoriRasa, String porsi,
-                        String tingkatPedas, String jenisLauk) {
+                        TingkatPedas tingkatPedas, String jenisLauk) {
         super(namaMenu, harga, kategoriRasa, porsi);
         this.tingkatPedas = tingkatPedas;
         this.jenisLauk = jenisLauk;
     }
  
-    public String getTingkatPedas() {
+    public TingkatPedas getTingkatPedas() {
         return tingkatPedas;
     }
  
@@ -19,7 +19,7 @@ public class MakananBerat extends Makanan {
         return jenisLauk;
     }
  
-    public void setTingkatPedas(String tingkatPedas) {
+    public void setTingkatPedas(TingkatPedas tingkatPedas) {
         this.tingkatPedas = tingkatPedas;
     }
  

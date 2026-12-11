@@ -1,6 +1,6 @@
 package CoffeShopMenu;
 
-public class Makanan extends Menu {
+public abstract class Makanan extends Menu {
     private String kategoriRasa;
     private String porsi;
 
