@@ -1,8 +1,6 @@
-package CoffeShopMenu;
-
 public class Main {
     public static void main(String[] args) {
-        AplikasiCoffeShop aplikasi = new AplikasiCoffeShop();
+        AplikasiConsole aplikasi = new AplikasiConsole();
         aplikasi.jalankan();
     }
 }

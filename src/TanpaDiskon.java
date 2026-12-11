@@ -1,5 +1,3 @@
-package CoffeShopMenu;
-
 public class TanpaDiskon implements Diskon {
     @Override
     public double hitungDiskon(double subtotal) {

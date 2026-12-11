@@ -1,9 +1,10 @@
-package CoffeShopMenu;
-
 public class DiskonPersen implements Diskon {
-    private final double persen;
+    private int persen;
 
-    public DiskonPersen(double persen) {
+    public DiskonPersen(int persen) {
+        if (persen < 0 || persen > 100) {
+            throw new DataTidakValidException("Persen diskon harus 0 - 100.");
+        }
         this.persen = persen;
     }
 
